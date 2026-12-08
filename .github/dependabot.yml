@@ -9,18 +9,40 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-
-  # Enable version updates for go
-  # - package-ecosystem: gomod
-  #   directory: "/"
-  #   schedule:
-  #     interval: "monthly"
+    # Group all GitHub Actions into a single PR to reduce noise.
+    groups:
+      github-actions:
+        patterns:
+          - "*"
 
   # Enable version updates for bun
   - package-ecosystem: "bun"
     directory: "/"
     schedule:
       interval: "monthly"
+    # Group dependencies to reduce the number of PRs.
+    #
+    # - dependency-updates: minor and patch bumps bundled together (low risk).
+    # - major-version-updates: major bumps reviewed separately (higher risk).
+    groups:
+      dependency-updates:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+      major-version-updates:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
+
+  # Enable version updates for go
+  # - package-ecosystem: gomod
+  #   directory: "/"
+  #   schedule:
+  #     interval: "monthly"
 
   # Enable version updates for Docker
   # - package-ecosystem: "docker"
